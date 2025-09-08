@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "588675063826",
+    "project_id": "roommanagement-2be20",
+    "storage_bucket": "roommanagement-2be20.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:588675063826:android:eb4a9918ef9d6728c3f8cb",
+        "android_client_info": {
+          "package_name": "com.example.room_mates"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCcITvFxVlKcffrJya5dGHG7u-72KB7dt4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
