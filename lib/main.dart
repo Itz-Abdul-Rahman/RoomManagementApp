@@ -1,27 +1,28 @@
-import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/material.dart';
-import 'package:room_mates/dashboard/dashboard.dart';
+import '/src/src.dart';
+import 'package:room_mates/src/app_router.dart';
 
 void main() async {
- WidgetsFlutterBinding.ensureInitialized();
-await Firebase.initializeApp(
-  options: DefaultFirebaseOptions.currentPlatform,
-);
-  runApp(const MyApp());
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await initialize();
+
+  runApp(const ProviderScope(child: RootApp()));
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class RootApp extends ConsumerWidget {
+  const RootApp({super.key});
 
-  // This widget is the root of your application.
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Flutter Demo',
+  Widget build(BuildContext context, WidgetRef ref) {
+    final router = ref.watch(routerProvider);
+    return MaterialApp.router(
+      title: 'Room Mates',
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        useMaterial3: true,
       ),
-      home: Dashboard(),
+      routerConfig: router,
     );
   }
 }
