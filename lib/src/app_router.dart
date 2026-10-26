@@ -1,6 +1,5 @@
 import 'dart:async';
 import '/src/src.dart';
-import 'package:go_router/go_router.dart';
 
 class RouterNotifier extends ChangeNotifier {
   StreamSubscription<User?>? _authSub;
@@ -37,14 +36,6 @@ final routerProvider = Provider<GoRouter>((ref) {
     refreshListenable: notifier,
     routes: [
       GoRoute(
-        path: RouterConstants.splash,
-        builder: (context, state) => const SplashView(),
-      ),
-      GoRoute(
-        path: RouterConstants.auth,
-        builder: (context, state) => const AuthendicationView(),
-      ),
-      GoRoute(
         path: '/',
         builder: (context, state) {
           final user = FirebaseAuth.instance.currentUser;
@@ -55,22 +46,38 @@ final routerProvider = Provider<GoRouter>((ref) {
         },
       ),
       GoRoute(
+        path: RouterConstants.splash,
+        builder: (context, state) => const SplashView(),
+      ),
+      GoRoute(
+        path: RouterConstants.auth,
+        builder: (context, state) => const AuthendicationView(),
+      ),
+      GoRoute(
         path: RouterConstants.userEdit,
-        name: 'user-edit',
+        // name: 'user-edit',
         builder: (context, state) => const EditUserView(),
       ),
       GoRoute(
         path: RouterConstants.addExpense,
-        name: 'add-expense',
-        builder: (context, state) => const AddExpenseView(),
+        // name: 'add-expense',
+        builder: (context, state) {
+          return AddExpenseView();
+        },
+      ),
+      GoRoute(
+        path: RouterConstants.chatView,
+        // name: 'add-expense',
+        builder: (context, state) {
+          final user = state.extra as UserModel;
+          return ChatterScreen(receivedUser: user);
+        },
       ),
     ],
     redirect: (context, state) {
       final isAuth = FirebaseAuth.instance.currentUser != null;
       final isAuthPage = state.fullPath == RouterConstants.auth;
       final isSplash = state.fullPath == RouterConstants.splash;
-
-      // Stay on splash only while Firebase loads
       if (isSplash) {
         if (isAuth) return '/';
         return RouterConstants.auth;
@@ -89,6 +96,8 @@ class SplashView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    return const Scaffold(
+      body: AppShimmer(itemCount: 3),
+    );
   }
 }

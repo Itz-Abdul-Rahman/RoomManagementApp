@@ -27,7 +27,10 @@ class _MyAppState extends ConsumerState<MyApp> {
 
   _init() async {
     isLoaded = false;
-    uid = getStringAsync("uid");
+    // FirebaseAuth is available immediately after the auth-state redirect.
+    // Reading SharedPreferences here can race with the login callback and does
+    // not need to gate the dashboard.
+    uid = FirebaseAuth.instance.currentUser?.uid; 
     if (uid == null || uid!.isEmpty) {
       toast("Invalid UID");
       return;
@@ -48,6 +51,7 @@ class _MyAppState extends ConsumerState<MyApp> {
 
   @override
   Widget build(BuildContext context) {
+    final isAdmin = ref.watch(userProviderController)?.isAdmin == true;
     return SafeArea(
       child: Scaffold(
         appBar: AppBar(
@@ -79,37 +83,11 @@ class _MyAppState extends ConsumerState<MyApp> {
                     Dashboard(),
                     UserView(),
                     ExpencesView(),
-                    Container(
-                      color: Colors.white,
-                      child: const Center(
-                        child: Text(
-                          'Expansion Item 2',
-                          style: TextStyle(fontSize: 35),
-                        ),
-                      ),
-                    ),
-                    Container(
-                      color: Colors.white,
-                      child: const Center(
-                        child: Text('Files', style: TextStyle(fontSize: 35)),
-                      ),
-                    ),
-                    Container(
-                      color: Colors.white,
-                      child: const Center(
-                        child: Text('Download', style: TextStyle(fontSize: 35)),
-                      ),
-                    ),
-                    const SizedBox.shrink(),
-                    Container(
-                      color: Colors.white,
-                      child: const Center(
-                        child: Text('Settings', style: TextStyle(fontSize: 35)),
-                      ),
-                    ),
+                    MessageUserView(),
+                    if (isAdmin) MealPlannerView(),
                   ],
                 )
-                : const Center(child: CircularProgressIndicator()),
+                : const AppShimmer(itemCount: 4),
       ),
     );
   }

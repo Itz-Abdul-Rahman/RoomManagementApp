@@ -15,9 +15,24 @@ class UsersController extends StateNotifier<UserModel?> {
   );
 
   final uid = FirebaseAuth.instance.currentUser!.uid;
+
+  Future<List<UserModel>> fetchAllUsers() async {
+    try {
+      final snapshot = await usersRef.get();
+      return snapshot.docs
+          .map(
+            (doc) =>
+                UserModel.fromMap(doc.data() as Map<String, dynamic>, doc.id),
+          )
+          .toList();
+    } catch (e) {
+      log("Error fetching users: $e");
+      return [];
+    }
+  }
+
   Future<UserModel?> fetchUser(String uid) async {
     if (uid.isEmpty) {
-      log("❌ fetchUser(): UID is null or empty");
       return null;
     }
     if (await _checkNetwork()) {
@@ -43,10 +58,7 @@ class UsersController extends StateNotifier<UserModel?> {
     }
   }
 
-  Future<bool> updateUserData({
-    // required String uid,
-    required UserModel updatedUser,
-  }) async {
+  Future<bool> updateUserData({required UserModel updatedUser}) async {
     if (!await _checkNetwork()) return false;
 
     try {

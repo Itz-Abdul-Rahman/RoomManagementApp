@@ -15,14 +15,12 @@ class AuthController extends StateNotifier<AuthState> {
   }
 
   final FirebaseAuth _auth = FirebaseAuth.instance;
+  get userId => _auth.currentUser?.uid ?? "";
   final CollectionReference _users = FirebaseFirestore.instance.collection(
     DbConstants.users,
   );
   StreamSubscription<User?>? _authSubscription;
 
-  // ───────────────────────────────────────────────
-  // 🔹 INITIALIZATION & LISTENER
-  // ───────────────────────────────────────────────
   Future<void> _init() async {
     final currentUser = _auth.currentUser;
     final localUid = getStringAsync("uid");
@@ -76,7 +74,6 @@ class AuthController extends StateNotifier<AuthState> {
         user: credential.user,
         error: null,
       );
-      toast("Registration successful ✅");
       return true;
     } on FirebaseAuthException catch (e) {
       _handleAuthError(e);
@@ -91,7 +88,6 @@ class AuthController extends StateNotifier<AuthState> {
   //login user
   Future<bool> login({required String email, required String password}) async {
     if (!await _checkNetwork()) return false;
-
     state = state.copyWith(isLoading: true);
     try {
       final credential = await _auth.signInWithEmailAndPassword(
@@ -181,30 +177,23 @@ class AuthController extends StateNotifier<AuthState> {
       final XFile? pickedImage = await picker.pickImage(
         source: ImageSource.gallery,
       );
-      print("1");
       if (pickedImage == null) {
         toast("No image selected");
         return null;
       }
-      print("2");
       final File file = File(pickedImage.path);
       final ref = FirebaseStorage.instance.ref().child('avatars/$uid.jpg');
 
       await ref.putFile(file);
       final downloadUrl = await ref.getDownloadURL();
-      print("Url : $downloadUrl");
-
       // Update Firestore immediately
       await _users.doc(uid).update({
         'avatarUrl': downloadUrl,
         'updatedAt': DateTime.now().toIso8601String(),
       });
-      print("3");
-
       toast("Profile image updated ✅");
       return downloadUrl;
     } catch (e) {
-      print("Error $e");
       toast("Error uploading image: $e");
       return null;
     }

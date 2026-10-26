@@ -386,6 +386,7 @@ class _AuthendicationViewState extends ConsumerState<AuthendicationView>
                                             email: emailcontroller.text.trim(),
                                             mobileNo:
                                                 mobileNoController.text.trim(),
+                                            userType: UserType.user,
                                             createdAt: DateTime.now(),
                                             updatedAt: DateTime.now(),
                                           ),

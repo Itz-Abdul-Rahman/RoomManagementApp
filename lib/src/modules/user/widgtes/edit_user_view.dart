@@ -1,6 +1,4 @@
-import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
-
 import '/src/src.dart';
 
 class EditUserView extends ConsumerStatefulWidget {
@@ -15,7 +13,6 @@ class _EditUserViewState extends ConsumerState<EditUserView> {
   TextEditingController nameController = TextEditingController();
   TextEditingController emailController = TextEditingController();
   TextEditingController mobileNoController = TextEditingController();
-  // String? imageUrl;
   bool isLoaded = false;
   UserModel? user;
 
@@ -29,14 +26,11 @@ class _EditUserViewState extends ConsumerState<EditUserView> {
 
   _init() async {
     isLoaded = false;
-    user = await ref.read(userProviderController);
+    user = ref.read(userProviderController);
     nameController.text = user?.name.isNotEmpty == true ? user!.name : "";
     mobileNoController.text =
         user?.mobileNo?.isNotEmpty == true ? user!.mobileNo! : "";
     emailController.text = user?.email.isNotEmpty == true ? user!.email : "";
-    // if (user?.avatarUrl?.isNotEmpty == true) {
-    //   imageUrl = user!.avatarUrl;
-    // }
     if (mounted) {
       isLoaded = true;
       setState(() {});
@@ -144,7 +138,6 @@ class _EditUserViewState extends ConsumerState<EditUserView> {
                     hintText: 'Enter your Name',
                     contentPadding: const EdgeInsets.all(15),
                     border: OutlineInputBorder(
-                      // This sets the default border
                       borderRadius: BorderRadius.circular(
                         20.0,
                       ), // Rounded corners
@@ -242,10 +235,8 @@ class _EditUserViewState extends ConsumerState<EditUserView> {
                 title: Text("Update Profile"),
                 onTap: () async {
                   GoRouterHelper(context).pop();
-                  log("111");
                   var image = await pickImage();
                   if (image != null) {
-                    log("image : $image");
                     await ref
                         .read(userProviderController.notifier)
                         .uploadImage(image);

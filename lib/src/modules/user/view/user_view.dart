@@ -1,4 +1,3 @@
-import 'package:go_router/go_router.dart';
 import '/src/src.dart';
 
 class UserView extends ConsumerStatefulWidget {
@@ -155,7 +154,7 @@ class _UserViewState extends ConsumerState<UserView> {
                     ),
                   ),
                 )
-                : Center(child: CircularProgressIndicator()),
+                : const AppShimmer(itemCount: 3),
       ),
     );
   }

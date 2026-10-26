@@ -105,7 +105,7 @@ class _SideBarWidgetState extends ConsumerState<SideBarWidget> {
                 icon: const Icon(Icons.home),
               ),
               SideMenuItem(
-                title: 'Users',
+                title: 'Profile',
                 onTap: (index, _) {
                   widget.controller.changePage(index);
                   Navigator.pop(context);
@@ -120,6 +120,23 @@ class _SideBarWidgetState extends ConsumerState<SideBarWidget> {
                 },
                 icon: const Icon(Icons.attach_money),
               ),
+              SideMenuItem(
+                title: 'Messages',
+                onTap: (index, _) {
+                  widget.controller.changePage(index);
+                  Navigator.pop(context);
+                },
+                icon: const Icon(Icons.message_outlined),
+              ),
+              if (user!.isAdmin)
+                SideMenuItem(
+                  title: 'Meal Planner',
+                  onTap: (index, _) {
+                    widget.controller.changePage(index);
+                    Navigator.pop(context);
+                  },
+                  icon: const Icon(Icons.restaurant_menu_outlined),
+                ),
               SideMenuItem(
                 title: 'Logout',
                 icon: const Icon(Icons.logout),

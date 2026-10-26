@@ -43,6 +43,14 @@ dependencies:
   go_router: ^16.3.0
   image_picker: ^1.2.0
   firebase_storage: ^13.0.4
+  dropdown_search: ^6.0.2
+  intl: ^0.20.2
+  fl_chart: ^1.1.1
+  lottie: ^3.3.2
+  flutter_localizations:
+    sdk: flutter
+  month_picker_dialog: ^6.7.0
+  shimmer: ^3.0.0
 
 dev_dependencies:
   flutter_test:
@@ -69,6 +77,7 @@ flutter:
   # To add assets to your application, add an assets section, like this:
   assets:
     - assets/images/Room_Image.png
+    - assets/animation_gif/nodata.json
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see

@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:room_mates/src/src.dart';
 
 class UserModel {
   String? id;
@@ -6,6 +7,7 @@ class UserModel {
   String? mobileNo;
   String? avatarUrl;
   String email;
+  UserType userType;
   DateTime createdAt;
   DateTime updatedAt;
 
@@ -15,6 +17,7 @@ class UserModel {
     this.mobileNo,
     this.avatarUrl,
     required this.email,
+    required this.userType,
     required this.createdAt,
     required this.updatedAt,
   });
@@ -25,6 +28,7 @@ class UserModel {
     String? mobileNo,
     String? email,
     String? avatarUrl,
+    UserType? userType,
     DateTime? createdAt,
     DateTime? updatedAt,
   }) {
@@ -34,10 +38,14 @@ class UserModel {
       mobileNo: mobileNo ?? this.mobileNo,
       avatarUrl: avatarUrl ?? this.avatarUrl,
       email: email ?? this.email,
+      userType: userType ?? this.userType,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
     );
   }
+
+  /// A single, centrally defined flag for admin-only app features.
+  bool get isAdmin => userType == UserType.admin;
 
   Map<String, dynamic> toMap() {
     return {
@@ -45,6 +53,7 @@ class UserModel {
       'mobileNo': mobileNo,
       'avatarUrl': avatarUrl,
       'email': email,
+      'userType': userType.userType,
       'createdAt': Timestamp.fromDate(createdAt),
       'updatedAt': Timestamp.fromDate(updatedAt),
     };
@@ -57,8 +66,9 @@ class UserModel {
       mobileNo: map['mobileNo'],
       email: map['email'] ?? '',
       avatarUrl: map['avatarUrl'] ?? "",
+      userType: (map["userType"] as String).toUserTypeEnum(),
       createdAt: _parseDate(map['createdAt']),
-      updatedAt: _parseDate(map['updatedAt']), // ✅ CORRECT NOW
+      updatedAt: _parseDate(map['updatedAt']),
     );
   }
 
@@ -77,6 +87,6 @@ class UserModel {
 
   @override
   String toString() {
-    return "UserModel(name : $name, mobileNo : $mobileNo, email : $email, avatarUrl : $avatarUrl, createdAt : $createdAt, updated At : $updatedAt)";
+    return "UserModel(name : $name, mobileNo : $mobileNo, email : $email, avatarUrl : $avatarUrl,userType : $userType, createdAt : $createdAt, updated At : $updatedAt)";
   }
 }
