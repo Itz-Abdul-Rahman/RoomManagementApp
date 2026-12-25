@@ -30,7 +30,7 @@ class _MyAppState extends ConsumerState<MyApp> {
     // FirebaseAuth is available immediately after the auth-state redirect.
     // Reading SharedPreferences here can race with the login callback and does
     // not need to gate the dashboard.
-    uid = FirebaseAuth.instance.currentUser?.uid; 
+    uid = FirebaseAuth.instance.currentUser?.uid;
     if (uid == null || uid!.isEmpty) {
       toast("Invalid UID");
       return;

@@ -1,4 +1,3 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:room_mates/src/src.dart';
 
 class UserModel {
