@@ -172,7 +172,6 @@ class ExpenseController extends StateNotifier<List<ExpenseWithUser>> {
       }
       return summaryList;
     } catch (e) {
-      print("Error fetching summary: $e");
       return [];
     }
   }
