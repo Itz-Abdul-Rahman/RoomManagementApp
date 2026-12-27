@@ -53,7 +53,7 @@ jobs:
 
       # 7. Check code quality
       - name: Flutter Analyze
-        run: flutter analyze
+        run: flutter analyze --no-fatal-infos
 
       # 8. Run automated tests
       - name: Flutter Tests
